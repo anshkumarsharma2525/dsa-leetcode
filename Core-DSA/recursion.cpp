@@ -98,8 +98,8 @@ int friendsPairing(int n ){
     if (n ==2 ){
         return 2 ;
     }
-    // int pair =  ;
-    // int single =  ;
+    // single : funtion will be called for (n-1) people
+    // pairing : function will be called for (n-2)people and by permutaion result will be * by (n-1)
 
     return friendsPairing(n-1)+(n-1)*friendsPairing(n-2) ;
 }
