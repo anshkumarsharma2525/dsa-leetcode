@@ -103,8 +103,8 @@ int friendsPairing(int n ){
 
     return friendsPairing(n-1)+(n-1)*friendsPairing(n-2) ;
 }
+//binary string problem :
 
 int main(){
-    cout << friendsPairing(3) << endl;
     return 0 ; 
 }
