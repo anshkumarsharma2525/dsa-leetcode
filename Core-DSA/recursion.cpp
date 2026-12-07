@@ -91,16 +91,20 @@ void  removeDup2( string str,string ans ,bool map[26]){//with out index
     }
 }
 //friends pairing problem 
+int friendsPairing(int n ){
+    if(n == 1 ){
+        return 1 ;
+    }
+    if (n ==2 ){
+        return 2 ;
+    }
+    // int pair =  ;
+    // int single =  ;
 
+    return friendsPairing(n-1)+(n-1)*friendsPairing(n-2) ;
+}
 
 int main(){
-    int i =0 ;
-    string ans1 ="";
-    string ans2 ="";
-    string str1 = "ansh kumar sharma";
-    bool map1[26]={false}; 
-    bool map2[26]={false}; 
-    removeDup1(str1,ans1,i,map1);
-    removeDup2(str1,ans2,map2);
+    cout << friendsPairing(3) << endl;
     return 0 ; 
 }
