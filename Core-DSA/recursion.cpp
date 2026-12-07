@@ -1,0 +1,106 @@
+#include<iostream>
+#include<vector>
+#include<string>
+#include<cstring>
+using namespace std ;
+// recursive function for first occurence in array :
+int firstOccVec(vector<int> vec , int i , int t){
+    if(i == vec.size()){
+        return -1 ;
+    }
+
+    if(vec.at(i) == t){
+        return i ;
+    }
+
+    return firstOccVec(vec,i+1,t);
+}
+// recursive function for last occurence in array :
+int lastOccVec(vector<int> vec , int i , int t){
+    if(i == -1){
+        return -1 ;
+    }
+    if(vec.at(i) == t){
+        return i ;
+    }
+
+    return lastOccVec(vec,i-1,t);
+}
+//x^n
+int power(int x ,int n ){//TC :O(n)
+    if (n == 1){
+        return x;
+    }
+
+    return x*power(x,n-1);
+}
+int pow(int n ,int x){//TC : O(logn)
+    if(n ==0){
+        return 1;
+    }
+
+    int halfpow= pow(x,n/2);
+    int halfpowsq= halfpow*halfpow;
+
+    if(n%2 !=0){
+        return halfpowsq*x;
+    }
+
+    return halfpowsq;
+}
+//TILING PROBLEM 
+int t(int n){
+    if(n ==1 || n ==0 ){
+        return 1; 
+    }
+
+    int ans1 =t(n-1) ;//vertical
+    int ans2 = t(n-2);//horizontal 
+
+    return ans1 + ans2 ;
+}
+//remove duplicates from strings 
+void  removeDup1( string str,string ans , int i ,bool map[26]){//with index
+    if(i == str.size()){
+        cout << "ans is :"<< ans<< endl ;
+        return ;
+    }
+    char ch = str[i];
+    int mapIdx = (int)(ch-'a');
+    if(map[mapIdx]){//duplicate 
+        removeDup1(str,ans,i+1,map);
+    }else{
+        map[mapIdx]=true  ;
+        removeDup1(str,ans+str[i],i+1,map);
+    }
+}
+void  removeDup2( string str,string ans ,bool map[26]){//with out index
+    if(str.size()== 0){
+        cout << "ans is :"<< ans<< endl ;
+        return ;
+    }
+    int n = str.size();
+    char ch = str[n-1];
+    int mapIdx = (str[n-1]-'a');
+    str=str.substr(0,n-1);
+    if(map[mapIdx]){//duplicate 
+        removeDup2(str,ans,map);
+    }else{
+        map[mapIdx]=true  ;
+        removeDup2(str,ch+ans,map);
+    }
+}
+//friends pairing problem 
+
+
+int main(){
+    int i =0 ;
+    string ans1 ="";
+    string ans2 ="";
+    string str1 = "ansh kumar sharma";
+    bool map1[26]={false}; 
+    bool map2[26]={false}; 
+    removeDup1(str1,ans1,i,map1);
+    removeDup2(str1,ans2,map2);
+    return 0 ; 
+}
