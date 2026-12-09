@@ -120,16 +120,19 @@ void BinaryString(int n , int lastplace , string ans){
 }
 //perform binary search on array(sorted) :
 int binarySearch(int st ,int end ,int arr[],int t){// t is target 
-    int mid = st + (end -st)/2;
-    if(arr[mid] == t  ){
-        return mid ;
-    }else if(arr[mid] > t && arr[mid] < arr[end]){
-        binarySearch(st,mid,arr,t);
-    }else if (arr[mid] < t && arr[mid] > arr[st]){
-        binarySearch(mid,end,arr,t);
+    if(st > end){
+        return -1 ;
     }
 
-    return -1 ;
+    int mid = st + (mid - st)/2;
+
+    if(arr[mid] == t){
+       return mid ;
+    }else if(arr[mid]> t){
+        binarySearch(st,mid-1,arr,t);
+    }else {
+        binarySearch(st,mid-1,arr,t);
+    }
 }
 //We are given a string S, we need to find the count of all contiguous
 //substrings starting and ending with the same character:
