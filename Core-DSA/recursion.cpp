@@ -124,14 +124,14 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
         return -1 ;
     }
 
-    int mid = st + (mid - st)/2;
+    int mid = st + (end - st)/2;
 
     if(arr[mid] == t){
        return mid ;
     }else if(arr[mid]> t){
-        binarySearch(st,mid-1,arr,t);
+        return binarySearch(st,mid-1,arr,t);
     }else {
-        binarySearch(st,mid-1,arr,t);
+        return binarySearch(mid+1,end,arr,t);
     }
 }
 //We are given a string S, we need to find the count of all contiguous
