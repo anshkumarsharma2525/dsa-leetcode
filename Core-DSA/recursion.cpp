@@ -140,6 +140,10 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
 //TOWER OF HANO:
 
 
+//              Divide And Conquer
+
+//merge sort :
+
 int main(){
     return 0 ; 
 }
