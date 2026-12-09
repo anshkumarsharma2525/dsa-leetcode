@@ -118,9 +118,19 @@ void BinaryString(int n , int lastplace , string ans){
         BinaryString(n-1,0,ans+'0');
     }
 }
+//perform binary search on array(sorted) :
+int binarySearch(int st ,int end ,int arr[],int t){// t is target 
+    int mid = st + (end -st)/2;
+    if(arr[mid] == t  ){
+        return mid ;
+    }else if(arr[mid] > t && arr[mid] < arr[end]){
+        binarySearch(st,mid,arr,t);
+    }else if (arr[mid] < t && arr[mid] > arr[st]){
+        binarySearch(mid,end,arr,t);
+    }
 
+    return -1 ;
+}
 int main(){
-    string ans ="";
-    BinaryString(3,1,ans);
     return 0 ; 
 }
