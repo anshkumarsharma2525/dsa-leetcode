@@ -131,6 +131,12 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
 
     return -1 ;
 }
+//We are given a string S, we need to find the count of all contiguous
+//substrings starting and ending with the same character:
+
+//TOWER OF HANO:
+
+
 int main(){
     return 0 ; 
 }
