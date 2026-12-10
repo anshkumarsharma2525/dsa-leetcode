@@ -141,7 +141,7 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
 
 
 //              Divide And Conquer
-void merge(int arr[],int st , int end ){
+void merge(int arr[],int st , int end ){//O(n)
     int mid  = st +(end - st)/2;
     vector<int> temp ;
     int i = st ;
@@ -185,10 +185,30 @@ void mergeSort(int arr[], int st , int end ){//O(nlogn)
 
     merge(arr,st,end);
 }
+//quick sort : PIVOT AND PARTITION APPROACH 
+int partition(int arr[],int st , int end ){
+
+}
+void quickSort(int arr[],int st , int end){
+    if(st >= end){
+        return ;
+    }
+
+    //PARTITION :
+    int pivotIdx = partition(arr,st,end);
+
+    quickSort(arr,st,pivotIdx-1);// for left 
+    quickSort(arr,pivotIdx+1,end);// for right  
+
+}
 
 int main(){
     int arr[]={6,3,7,5,2,4};
     int n = sizeof(arr)/sizeof(arr[0]);
-    mergeSort(arr,0,n-1);
+
+    for(int i =0 ; i < n ; i ++){
+        cout << arr[i] << " ";
+    }
+    cout << endl;
     return 0 ; 
 }
