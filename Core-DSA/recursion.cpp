@@ -141,9 +141,36 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
 
 
 //              Divide And Conquer
+void merge(int arr[],int st , int end ){
+    int mid  = st +(end - st)/2;
+    vector<int> temp ;
+    int i = st ;
+    int j = mid + 1 ;
 
+    while ( i <= mid && j <= end){
+        if(arr[i]<= arr[j]){
+            temp.push_back(arr[i++]);
+        }else{
+            temp.push_back(arr[j++]);
+        }
+    }
+
+    while(i <= mid){
+        temp.push_back(arr[i++]);
+    }
+    while(j <= end){
+        temp.push_back(arr[j++]);
+    }
+
+    // vector to original array copy ele 
+    for(int k =st , x =0; k <= end ; k ++){
+        arr[k] = temp[x++];
+    }
+
+
+}
 //merge sort :
-void mergeSort(int arr[], int st , int end ){
+void mergeSort(int arr[], int st , int end ){//O(nlogn)
     //DIVIDE
     if (st >= end ){
         return ;
@@ -154,6 +181,9 @@ void mergeSort(int arr[], int st , int end ){
     mergeSort(arr,st,mid);// for left
     mergeSort(arr,mid+1,end);//for right 
 
+    //CONQUER
+
+    merge(arr,st,end);
 }
 
 int main(){
