@@ -143,7 +143,22 @@ int binarySearch(int st ,int end ,int arr[],int t){// t is target
 //              Divide And Conquer
 
 //merge sort :
+void mergeSort(int arr[], int st , int end ){
+    //DIVIDE
+    if (st >= end ){
+        return ;
+    }
+
+    int mid = st + (end-st)/2;
+
+    mergeSort(arr,st,mid);// for left
+    mergeSort(arr,mid+1,end);//for right 
+
+}
 
 int main(){
+    int arr[]={6,3,7,5,2,4};
+    int n = sizeof(arr)/sizeof(arr[0]);
+    mergeSort(arr,0,n-1);
     return 0 ; 
 }
