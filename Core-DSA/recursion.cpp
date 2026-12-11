@@ -245,9 +245,25 @@ int modifiedBS(int arr[],int st , int end ,int t ){
         }
     }
 }
+// backtracking :
+void subString(string str , string sub){
+    if(str.size() == 0){
+        cout << sub << endl;
+        return ;
+    }
+
+    char ch = str[0];
+
+    // yes 
+    subString(str.substr(1,str.size()-1),sub+ch);
+    //no 
+    subString(str.substr(1,str.size()-1),sub);
+
+}
 int main(){
-    int arr[]={4,5,6,7,0,1,2};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    cout << modifiedBS(arr,0,n-1,0)<< endl;
+    string s = "abc";
+    string subset ="";
+
+    subString(s,subset);
     return 0 ; 
 }
