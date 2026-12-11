@@ -186,6 +186,8 @@ void mergeSort(int arr[], int st , int end ){//O(nlogn)
     merge(arr,st,end);
 }
 //quick sort : PIVOT AND PARTITION APPROACH 
+// worst case timecomplexity is when the pivot selected is highest || smallest ele of array
+//AVG TC :O(nlogn)      WORST CASE TC :O(n^2)
 int partition(int arr[],int st , int end ){
     int i = st-1 ;
     int pivot = arr[end];
@@ -217,7 +219,35 @@ void quickSort(int arr[],int st , int end){
     quickSort(arr,pivotIdx+1,end);// for right  
 
 }
+//search in a rotated array (ascending order)
+int modifiedBS(int arr[],int st , int end ,int t ){
+    if(st > end){
+        return -1 ;
+    }
 
+    int mid = st +(end-st)/2;
+
+    if(arr[mid] == t){
+        return mid ;
+    }
+    //determine if mid is in line 1 or 2 
+    if(arr[st] <= arr[mid]){// for line 1 
+        if(arr[st] <= t && t <= arr[mid]){//search in left part 
+            return modifiedBS(arr,st,mid-1,t);
+        }else{//search in right part 
+            return modifiedBS(arr,mid+1,end,t);
+        }
+    }else{// for line 2 
+        if(arr[mid] <= t && t <= arr[end]){
+            return modifiedBS(arr,mid+1,end,t);
+        }else{
+            return modifiedBS(arr,st,mid-1,t);
+        }
+    }
+}
 int main(){
+    int arr[]={4,5,6,7,0,1,2};
+    int n = sizeof(arr)/sizeof(arr[0]);
+    cout << modifiedBS(arr,0,n-1,0)<< endl;
     return 0 ; 
 }
