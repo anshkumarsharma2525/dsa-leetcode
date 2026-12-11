@@ -260,10 +260,29 @@ void subString(string str , string sub){
     subString(str.substr(1,str.size()-1),sub);
 
 }
+
+void allPermutation(string str , string sub){
+    
+    int n = str.size();
+    if(n == 0 ){
+        cout << sub << endl;
+        return ;
+    }
+    for(int i =0 ; i < str.size() ; i++){
+        char ch = str[i];
+
+        // for the new substring of str : abcdefgh  if i =2 ch is c 
+        // new substring should be str.substr(0 to i ) + str.substr(i+1 to n-i -1)
+        
+        string nextStr = str.substr(0,i) + str.substr(i+1 , n-i -1 );
+        allPermutation( nextStr,sub+ch);
+    }
+
+}
 int main(){
     string s = "abc";
     string subset ="";
 
-    subString(s,subset);
+    allPermutation(s,subset);
     return 0 ; 
 }
