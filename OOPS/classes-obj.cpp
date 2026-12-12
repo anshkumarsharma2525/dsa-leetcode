@@ -20,5 +20,8 @@ public ://access modifier (public)
     }
 };
 int main(){
+    Teacher t1 ;
+    t1.name = "ansh";
+    cout << t1.name << endl;
     return 0 ;
 }
