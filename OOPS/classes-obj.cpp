@@ -15,11 +15,11 @@ public ://access modifier (public)
     }
     */
 
-    Teacher (string n , string d , string sub , double sal){// paramerterized constructor 
-        name = n ;
-        dept = d ;
-        subject = sub ;
-        salary = sal ;
+    Teacher (string name , string dept , string subject , double salary){// paramerterized constructor 
+        this ->name = name ;
+        this ->dept = dept ;
+        this->subject = subject ;
+        this->salary = salary ;
     }
 
     void getInfo(){
