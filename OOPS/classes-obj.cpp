@@ -14,6 +14,10 @@ public ://access modifier (public)
     void setSalary(double s){//setter   
         s = salary ;
     }
+
+    double getSalary(){//getter 
+        return salary ;
+    }
 };
 int main(){
     return 0 ;
