@@ -292,6 +292,51 @@ void printBoard(vector<vector<char>> board){
     cout << "_____\n";
     
 }
+bool isSafe(vector<vector<char>> board, int row , int col ){
+    int n = board.size();
+    // horizontal 
+    for(int j =0 ; j < n ; j++){
+        if(board[row][j] == 'Q'){
+            return false;
+        }
+    }
+    // vertical 
+    for(int i =0 ; i < row ; i++){
+        if(board[i][col] == 'Q'){
+            return false ;
+        }
+    }
+    // diagonal non principle
+    for(int i =0 ;i < n ; i++){//O(n^2)
+        for(int j =0 ; j < n ; j++){
+            if((i+j) == (row + col) && board[i][j]== 'Q'){
+                return false;
+            }
+        }
+    }
+
+    // diagonal principle
+    for(int i =0 ; i < n ; i++){//O(n^2)
+        for(int j =0 ; j < n ; j ++){
+            if((row - col) == (i - j)&& board[i][j]== 'Q'){
+                return false ;
+            }
+        }
+    }
+    // or 
+    /*for(int i = row , j = col ; i >= 0 && j >=0 ; i-- , j--){// for principle diagonal O(n)
+        if(board[i][j] == 'Q'){
+            return false ;
+        }
+    }
+    for(int i=row,j=col ; i>=0 && j<= n-1 ; i-- ,j++){// for non principle diagonal O(n)
+        if(board[i][j] == 'Q'){
+            return false ;
+        }
+    }*/
+        
+    return true ;
+}
 void Nqueens(vector<vector<char>> board , int row){
     int n = board.size();
     if(row == n){
@@ -300,14 +345,16 @@ void Nqueens(vector<vector<char>> board , int row){
     }
 
     for(int j =0 ; j < n ; j++){
-        board[row][j] = 'Q';
-        Nqueens(board,row +1 );
-        board[row][j] ='.';
+        if(isSafe(board,row,j)){
+            board[row][j] = 'Q';
+            Nqueens(board,row +1 );
+            board[row][j] ='.';
+        }
     }
 }
 int main(){
     vector<vector<char>> board ;
-    int n = 2 ;
+    int n = 3 ;
     for (int i =0 ; i < n ; i++){
         vector<char> newRow ;
         for(int j =0 ; j < n ; j ++){
@@ -315,6 +362,10 @@ int main(){
         }
         board.push_back(newRow);
     }
+    //OR 
+    /*
+    vector <vector<char>> board(n,vector<char>(n,'.'));
+    */
 
     Nqueens(board,0);
     return 0 ; 
