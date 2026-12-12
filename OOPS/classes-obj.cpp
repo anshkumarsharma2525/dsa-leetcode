@@ -1,7 +1,11 @@
 #include<iostream>
+#include<string>
+using namespace std ;
 class Teacher {
 private://access modifier (private)
     double salary ;
+public ://access modifier (public)
+    string name , dept , subject ;//attributes or properties 
 };
 int main(){
     return 0 ;
