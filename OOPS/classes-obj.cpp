@@ -10,6 +10,10 @@ public ://access modifier (public)
     void changeDept(string newDept){//methods or member function 
         dept = newDept;
     }
+
+    void setSalary(double s){//setter   
+        s = salary ;
+    }
 };
 int main(){
     return 0 ;
