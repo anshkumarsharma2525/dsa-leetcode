@@ -6,6 +6,10 @@ private://access modifier (private)
     double salary ;
 public ://access modifier (public)
     string name , dept , subject ;//attributes or properties 
+
+    void changeDept(string newDept){//methods or member function 
+        dept = newDept;
+    }
 };
 int main(){
     return 0 ;
