@@ -38,7 +38,20 @@ class Dog : public Mammal{
         cout << "a Dog wags its tail\n";
     }
 };
+class Teacher {
+public :
+    double salary ;
+    string subject ;
+};
+class Student {
+public :
+    int rollno ;
+    float cgpa ;
+};
+class TA : public Student  ,public Teacher {
+public :
+    string name ;
+};
 int main(){
-
     return 0 ;
 }
