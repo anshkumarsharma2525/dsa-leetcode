@@ -71,11 +71,18 @@ public :
         milage = new int ;//
         *milage = 12 ;
     }
+    /*
     Car(Car &original){// shallow copy constructor 
         name = original.name ;
         color = original.color ;
         milage = original.milage;
-    }
+    }*/
+   Car(Car &original){// deep copy constructor
+        name = original.name ;
+        color  = original.color ;
+        milage  = new int ;
+        *milage = *original.milage;
+   }
 };
 
 int main(){
@@ -89,8 +96,9 @@ int main(){
     *c2.milage = 10 ;
 
     cout << *c2.milage << endl;//10
-    cout << *c1.milage << endl;//10
-    //this will create a bug : by changing the properties of other obj1 we see changes in obj2
+    cout << *c1.milage << endl;//10 will not be changed as deep cc is being called and will remain 12 
+    //this will create a bug : by changing the properties of other obj1 we see changes in obj2 while making shallow cc
+    //this will not create bugs while making deep copy constructor
 
     return 0 ;
 }
