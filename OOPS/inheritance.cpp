@@ -23,9 +23,22 @@ public :
     }
 
 };
+
+class Mammal : public Animal{
+public :
+    string bloodTemp ;
+
+    Mammal(){
+        bloodTemp = "warm";
+    }
+}; 
+
+class Dog : public Mammal{
+    void tailWag(){
+        cout << "a Dog wags its tail\n";
+    }
+};
 int main(){
-    Fish f1 ;
-    f1.fins= 3 ;
-    // f1.color="black"; this will give error as the innheritance is protected (only accessible inside class)
+
     return 0 ;
 }
