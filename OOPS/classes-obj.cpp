@@ -60,8 +60,20 @@ public :
         return password ;
     }
 };
+class Car{
+public :
+    string name ; 
+    string color ;
+    Car(string name , string color){// paramerterized constructor 
+        this -> name = name ;
+        this -> color = color ; 
+    }
+    Car(Car &original){// custom copy constructor 
+        name = original.name ;
+        color = original.color ;
+    }
+};
+
 int main(){
-    Teacher t1("ansh" , "cse" , "cpp",45.67) ;
-    t1.getInfo();
     return 0 ;
 }
