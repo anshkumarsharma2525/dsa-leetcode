@@ -1,7 +1,9 @@
 #include<iostream>
 #include<string>
 using namespace std ;
-
+// Animal ->(Fish,Mammal,Bird)  example of hierarchial inheritance
+// Animal -> Mammal -> Dog      example of multi-level inheritance
+// combination of hierarchial and multi-level leads to hybrid inheritance 
 class Animal{
 public :
     string color ;
@@ -36,6 +38,13 @@ public :
 class Dog : public Mammal{
     void tailWag(){
         cout << "a Dog wags its tail\n";
+    }
+};
+
+class Bird : public Animal{
+public :
+    void fly(){
+        cout << "bird is flying\n";
     }
 };
 class Teacher {
