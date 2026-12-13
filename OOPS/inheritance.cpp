@@ -14,7 +14,7 @@ public :
         cout << "breathes\n";
     }
 };
-class Fish : public Animal{
+class Fish : protected Animal{
 public :
     int fins ;
     
@@ -26,6 +26,6 @@ public :
 int main(){
     Fish f1 ;
     f1.fins= 3 ;
-    f1.color="black";
+    // f1.color="black"; this will give error as the innheritance is protected (only accessible inside class)
     return 0 ;
 }
