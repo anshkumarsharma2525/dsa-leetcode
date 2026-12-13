@@ -64,16 +64,33 @@ class Car{
 public :
     string name ; 
     string color ;
+    int *milage ;
     Car(string name , string color){// paramerterized constructor 
         this -> name = name ;
         this -> color = color ; 
+        milage = new int ;//
+        *milage = 12 ;
     }
-    Car(Car &original){// custom copy constructor 
+    Car(Car &original){// shallow copy constructor 
         name = original.name ;
         color = original.color ;
+        milage = original.milage;
     }
 };
 
 int main(){
+    Car c1("maruti 800","black");
+    Car c2(c1);
+    cout << c2.name << endl;
+    cout << c2.color << endl;
+    cout << *c2.milage << endl;
+
+    //changing the value of milage of c2 
+    *c2.milage = 10 ;
+
+    cout << *c2.milage << endl;//10
+    cout << *c1.milage << endl;//10
+    //this will create a bug : by changing the properties of other obj1 we see changes in obj2
+
     return 0 ;
 }
