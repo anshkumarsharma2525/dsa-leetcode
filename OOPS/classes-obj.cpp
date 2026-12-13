@@ -42,6 +42,24 @@ public ://access modifier (public)
     }
 
 };
+//practice Q:
+class User{
+    int id ;
+    string password ;
+public :
+    string username ;
+
+    User(int id){
+        this-> id = id ;
+    }
+
+    void setPassword(string password){
+        this -> password = password ;
+    }
+    string getPassword(){
+        return password ;
+    }
+};
 int main(){
     Teacher t1("ansh" , "cse" , "cpp",45.67) ;
     t1.getInfo();
