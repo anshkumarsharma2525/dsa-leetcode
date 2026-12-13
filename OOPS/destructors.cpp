@@ -21,6 +21,10 @@ public :
    }
    ~Car(){
         cout << "dellocating heap memory\n";
+        if(milage != NULL){
+            delete milage ;
+            milage = NULL ;
+        }
    }
 };
 
