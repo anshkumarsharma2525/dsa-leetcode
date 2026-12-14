@@ -30,6 +30,16 @@ public :
             head  = newNode ;
         }
     }
+    void push_back(int val){
+        Node* newNode = new Node(val); // dynamic 
+
+        if(head == NULL){
+            head = tail = newNode;
+        }else{
+            tail->next = newNode ;   
+            tail = newNode;
+        }
+    }
 };
 int main(){
     List ll ;
