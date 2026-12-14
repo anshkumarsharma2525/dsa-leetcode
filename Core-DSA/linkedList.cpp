@@ -10,7 +10,6 @@ public :
         next = NULL;
     }
     ~Node(){
-        cout << "~Node for data :" << data << endl;
         
         if(next != NULL){
             delete next ;
@@ -28,7 +27,6 @@ public :
         tail = NULL ;
     }
     ~List(){
-        cout << "~List\n";
         if(head != NULL){
             delete head ;
             head = NULL ;
@@ -76,6 +74,16 @@ public :
         newNode->next = temp->next ;
         temp-> next = newNode ;
     }
+    void pop_front(){
+        if(head == NULL){
+            cout <<"LL is empty\n";
+            return ;
+        }
+        Node* temp = head ;
+        head = head-> next ;
+        temp -> next = NULL ;
+        delete temp ;
+    }
 };
 int main(){
     List ll ;
@@ -87,6 +95,7 @@ int main(){
     ll.printList();//1->2->3->4->5->NULL
     ll.insert(100,2);
     ll.printList();//1->2->100->3->4->5->NULL
-
-    return 0 ;
+    ll.pop_front();
+    ll.printList();//2->100->3->4->5->NULL
+    return 0 ;  
 }
