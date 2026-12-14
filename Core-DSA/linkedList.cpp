@@ -84,6 +84,15 @@ public :
         temp -> next = NULL ;
         delete temp ;
     }
+    void pop_back(){
+        Node* temp= head ;
+        while(temp -> next != tail){// or the condition can be (temp->next->next != NULL)
+            temp = temp->next;
+        }
+        temp ->next = NULL;
+        delete tail ;
+        tail = temp ;
+    }
 };
 int main(){
     List ll ;
@@ -97,5 +106,7 @@ int main(){
     ll.printList();//1->2->100->3->4->5->NULL
     ll.pop_front();
     ll.printList();//2->100->3->4->5->NULL
+    ll.pop_back();
+    ll.printList();//2->100->3->4->NULL
     return 0 ;  
 }
