@@ -47,12 +47,31 @@ public :
         }
         cout << "NULL\n";
     }
+    void insert(int val , int position){
+        Node* newNode = new Node(val); // dynamic 
+
+        Node* temp = head ;
+        for(int i =0 ; i < position-1 ; i ++){
+            if(temp == NULL){
+                cout << "INVALID position\n";
+                return ;
+            }
+            temp = temp -> next ;
+        }
+        newNode->next = temp->next ;
+        temp-> next = newNode ;
+    }
 };
 int main(){
     List ll ;
     ll.push_front(2);
     ll.push_front(1);
     ll.push_back(3);
-    ll.printList();
+    ll.push_back(4);
+    ll.push_back(5);
+    ll.printList();//1->2->3->4->5->NULL
+    ll.insert(100,2);
+    ll.printList();//1->2->100->3->4->5->NULL
+
     return 0 ;
 }
