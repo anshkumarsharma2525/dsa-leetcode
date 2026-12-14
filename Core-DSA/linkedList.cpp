@@ -1,10 +1,11 @@
 #include<iostream>
-
+using namespace std ;
 class Node{
     int data ;
-    Node* next ;
 
 public :
+    Node* next ;
+
     Node(int val ){
         data = val ;
         next = NULL;
@@ -19,7 +20,21 @@ public :
         head = NULL ;
         tail = NULL ;
     }
+    void push_front(int val){
+        Node* newNode = new Node(val) ; // dynamic  
+        /*we didn't use Node* newNode(val) because it is static */
+        if (head == NULL){
+            head = tail = newNode;
+        }else{
+            newNode->next = head ;
+            head  = newNode ;
+        }
+    }
 };
 int main(){
+    List ll ;
+    ll.push_front(3);
+    ll.push_front(2);
+    ll.push_front(1);
     return 0 ;
 }
