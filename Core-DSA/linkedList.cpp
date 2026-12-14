@@ -9,6 +9,14 @@ public :
         data = val ;
         next = NULL;
     }
+    ~Node(){
+        cout << "~Node for data :" << data << endl;
+        
+        if(next != NULL){
+            delete next ;
+            next = NULL ;
+        }
+    }
 };
 
 class List{
@@ -18,6 +26,13 @@ public :
     List(){
         head = NULL ;
         tail = NULL ;
+    }
+    ~List(){
+        cout << "~List\n";
+        if(head != NULL){
+            delete head ;
+            head = NULL ;
+        }
     }
     void push_front(int val){
         Node* newNode = new Node(val) ; // dynamic  
