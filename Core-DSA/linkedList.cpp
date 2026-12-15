@@ -129,7 +129,7 @@ public :
     void reverseList(){
         Node* prev=NULL;
         Node* curr=head;
-        
+        tail = head ;
         while(curr != NULL){
             Node* next=curr->next;
             curr->next=prev;
