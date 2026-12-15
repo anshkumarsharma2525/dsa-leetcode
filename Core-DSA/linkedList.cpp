@@ -126,22 +126,27 @@ public :
     int recursizeSearch(int key){
         return helper(head,key);
     }
+    void reverseList(){
+        Node* prev=NULL;
+        Node* curr=head;
+        
+        while(curr != NULL){
+            Node* next=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=next;
+        }
+        head = prev;
+        
+    }
 };
 int main(){
     List ll ;
-    ll.push_front(2);
-    ll.push_front(1);
+    ll.push_back(1);
+    ll.push_back(2);
     ll.push_back(3);
-    ll.push_back(4);
-    ll.push_back(5);
-    ll.printList();//1->2->3->4->5->NULL
-    ll.insert(100,2);
-    ll.printList();//1->2->100->3->4->5->NULL
-    ll.pop_front();
-    ll.printList();//2->100->3->4->5->NULL
-    ll.pop_back();
-    ll.printList();//2->100->3->4->NULL
-    cout << ll.iterativeSearch(100) << endl;
-    cout << ll.recursizeSearch(100) << endl;
+    ll.printList();//1->2->3->NULL
+    ll.reverseList();
+    ll.printList();//3->2->1->NULL
     return 0 ;  
 }
