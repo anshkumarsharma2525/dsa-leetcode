@@ -105,6 +105,27 @@ public :
         }
         return -1;
     }
+    int helper(Node* temp ,int key ){
+        if(temp == NULL){
+            return -1 ;
+        }
+
+        if(temp-> data == key){
+            return 0 ;
+        }
+
+        int idx = helper(temp->next ,key);
+        
+        if(idx == -1){
+            return -1 ;
+        }
+
+        return idx +1 ;
+        
+    }       
+    int recursizeSearch(int key){
+        return helper(head,key);
+    }
 };
 int main(){
     List ll ;
@@ -121,6 +142,6 @@ int main(){
     ll.pop_back();
     ll.printList();//2->100->3->4->NULL
     cout << ll.iterativeSearch(100) << endl;
-
+    cout << ll.recursizeSearch(100) << endl;
     return 0 ;  
 }
