@@ -126,6 +126,16 @@ public :
     int recursizeSearch(int key){
         return helper(head,key);
     }
+    int size(){
+        Node* temp = head ;
+        int sz =0 ;
+        while(temp != NULL){
+            sz ++;
+            temp = temp->next;
+        }
+
+        return sz ;
+    }
     void reverseList(){
         Node* prev=NULL;
         Node* curr=head;
@@ -139,14 +149,24 @@ public :
         head = prev;
         
     }
+    void removeNthfromLast(int n){
+        Node* prev = head ;
+        for(int i =1 ; i< (size()-n); i++){
+            prev = prev-> next ;
+        }
+
+        prev->next= prev->next->next;
+    }
 };
 int main(){
     List ll ;
     ll.push_back(1);
     ll.push_back(2);
     ll.push_back(3);
-    ll.printList();//1->2->3->NULL
-    ll.reverseList();
-    ll.printList();//3->2->1->NULL
+    ll.push_back(4);
+    ll.push_back(5);
+    ll.removeNthfromLast(2);
+    ll.printList();//1->2->3->5->NULL
+
     return 0 ;  
 }
