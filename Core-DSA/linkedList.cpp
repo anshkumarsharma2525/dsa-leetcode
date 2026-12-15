@@ -149,7 +149,7 @@ public :
         head = prev;
         
     }
-    void removeNthfromLast(int n){
+    void removeNthfromLast(int n){//TC : O(N) , SC : O(1)
         Node* prev = head ;
         for(int i =1 ; i< (size()-n); i++){
             prev = prev-> next ;
