@@ -93,6 +93,18 @@ public :
         delete tail ;
         tail = temp ;
     }
+    int iterativeSearch(int key){
+        Node* temp = head ;
+        int i =0 ;
+        while(temp != NULL){
+            if(temp -> data == key){
+                return i; 
+            }
+            i++;
+            temp = temp ->next; 
+        }
+        return -1;
+    }
 };
 int main(){
     List ll ;
@@ -108,5 +120,7 @@ int main(){
     ll.printList();//2->100->3->4->5->NULL
     ll.pop_back();
     ll.printList();//2->100->3->4->NULL
+    cout << ll.iterativeSearch(100) << endl;
+
     return 0 ;  
 }
