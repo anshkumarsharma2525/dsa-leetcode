@@ -158,15 +158,20 @@ public :
         prev->next= prev->next->next;
     }
 };
+bool detectloop(Node* head){//Floyd's cycle finding algorithm
+        Node* sPtr = head;
+        Node* fPtr = head ;
+        while(fPtr != NULL && fPtr ->next != NULL){
+            sPtr = sPtr-> next ;
+            fPtr = fPtr-> next->next;
+            if(sPtr == fPtr){
+                cout << "loop found\n";
+                return true;
+            }
+        }
+        cout << "loop not found\n";
+        return false ;
+    }
 int main(){
-    List ll ;
-    ll.push_back(1);
-    ll.push_back(2);
-    ll.push_back(3);
-    ll.push_back(4);
-    ll.push_back(5);
-    ll.removeNthfromLast(2);
-    ll.printList();//1->2->3->5->NULL
-
     return 0 ;  
 }
