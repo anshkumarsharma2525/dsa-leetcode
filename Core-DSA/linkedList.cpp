@@ -202,20 +202,65 @@ void removeCycle(Node* head){
     }
 
 }
+Node* merge(Node* left , Node* right){
+    Node* i =left;
+    Node* j =right;
+    List ans ;
+    while(i != NULL && j != NULL){
+        if(i->data <= j->data){
+            ans.push_back(i->data);
+            i=i->next;
+        }else{
+            ans.push_back(j->data);
+            j=j->next;
+        }
+    }
+    while(i != NULL){
+        ans.push_back(i->data);
+        i=i->next;
+    }
+    while(j != NULL){
+        ans.push_back(j->data);
+        j=j->next;
+    }
+    return ans.head;
+}
+Node* splitAtMid(Node* head){
+    Node* sPtr = head ;
+    Node* fPtr = head ;
+    Node* prev = NULL ;
+
+    while(fPtr != NULL && fPtr->next != NULL){
+        prev = sPtr;
+        sPtr = sPtr->next ;
+        fPtr = fPtr->next->next ;
+    }
+    if(prev != NULL){
+        prev->next= NULL;
+    }
+    return sPtr ;
+}
+Node* mergeSort(Node* head){
+    if(head == NULL || head-> next == NULL){
+        return head;
+    }
+    Node* rightHead = splitAtMid(head);
+
+    Node* left = mergeSort(head);        //Left half 
+    Node* right = mergeSort(rightHead);   //Right half 
+    
+    return merge(left,right);
+    
+}
 int main(){
-    List ll ;
-    ll.push_back(1);
-    ll.push_back(2);
-    ll.push_back(3);
-    ll.push_back(4);
+    List ll;
     ll.push_back(5);
-    ll.push_back(6);
-    ll.push_back(7);
-    ll.tail->next=ll.head;
-    removeCycle(ll.head);
+    ll.push_back(4);
+    ll.push_back(3);
+    ll.push_back(2);
+    ll.push_back(1);
     ll.printList();
-    ll.tail->next=ll.head->next->next;
-    removeCycle(ll.head);
+    ll.head= mergeSort(ll.head);
     ll.printList();
     return 0 ;  
 }
