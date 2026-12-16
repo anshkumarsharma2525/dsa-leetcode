@@ -3,17 +3,24 @@
 #include<iterator>
 using namespace std ;
 
+void printList(list<int> ll){
+
+    list<int> :: iterator itr ;
+
+    for(itr = ll.begin() ; itr != ll.end(); itr++){
+        cout << *itr << endl;
+    }
+
+}
 int main(){ 
     list<int> ll ;
-    list<int> :: iterator itr ;
     
     ll.push_back(1);
     ll.push_back(2);
     ll.push_back(3);
     ll.push_back(4);
 
-    for(itr = ll.begin() ; itr != ll.end(); itr++){
-        cout << *itr << endl;
-    }
+    printList(ll);
+
     return 0 ;
 }
