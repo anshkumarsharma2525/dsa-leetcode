@@ -19,9 +19,9 @@ public :
 };
 
 class List{
+public :
     Node* head ;
     Node* tail ;
-public :
     List(){
         head = NULL ;
         tail = NULL ;
@@ -165,13 +165,57 @@ bool detectloop(Node* head){//Floyd's cycle finding algorithm
             sPtr = sPtr-> next ;
             fPtr = fPtr-> next->next;
             if(sPtr == fPtr){
-                cout << "loop found\n";
                 return true;
             }
         }
-        cout << "loop not found\n";
         return false ;
+}
+void removeCycle(Node* head){
+    Node* sPtr = head ;
+    Node* fPtr = head ;
+    Node* prevNode=NULL;
+
+
+    while(fPtr != NULL && fPtr ->next != NULL){
+        sPtr = sPtr-> next ;
+        fPtr = fPtr-> next->next;
+        if(sPtr == fPtr){
+            if(sPtr== head){
+                fPtr = fPtr->next;
+                prevNode=fPtr;
+                while(sPtr !=fPtr){
+                    prevNode=fPtr;
+                    fPtr = fPtr->next;
+                }
+                prevNode ->next= NULL;
+                return ;
+            }
+            sPtr=head ;
+            while(sPtr != fPtr){
+                sPtr = sPtr->next ;
+                prevNode=fPtr;
+                fPtr = fPtr->next ;
+            }
+            prevNode->next = NULL;
+            return ;
+        }
     }
+
+}
 int main(){
+    List ll ;
+    ll.push_back(1);
+    ll.push_back(2);
+    ll.push_back(3);
+    ll.push_back(4);
+    ll.push_back(5);
+    ll.push_back(6);
+    ll.push_back(7);
+    ll.tail->next=ll.head;
+    removeCycle(ll.head);
+    ll.printList();
+    ll.tail->next=ll.head->next->next;
+    removeCycle(ll.head);
+    ll.printList();
     return 0 ;  
 }
