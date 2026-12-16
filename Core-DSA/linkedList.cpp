@@ -183,11 +183,11 @@ void removeCycle(Node* head){
             if(sPtr== head){
                 fPtr = fPtr->next;
                 prevNode=fPtr;
-                while(sPtr !=fPtr){
-                    prevNode=fPtr;
+                while(sPtr != fPtr){//or fPtr->next != sPtr
+                    prevNode=fPtr;  //no need to use 
                     fPtr = fPtr->next;
                 }
-                prevNode ->next= NULL;
+                prevNode ->next= NULL;//fPtr -> next = NULL 
                 return ;
             }
             sPtr=head ;
