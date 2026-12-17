@@ -41,6 +41,16 @@ public:
         }
         cout << "NULL\n";
     }
+
+    void pop_front(){
+        Node* temp = head ;
+        head = head->next;
+        if(head != NULL){
+            head->prev=NULL;
+        }
+        temp->next = NULL;
+        delete temp ;
+    }
 };
 int main(){
     DoublyList dll;
