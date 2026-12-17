@@ -285,15 +285,67 @@ Node* mergeSort(Node* head){
     return merge(left,right);
     
 }
+Node* reverseLinkedlist(Node* head){
+    Node* prev=NULL ;
+    Node* curr=head ;
+    while(curr!= NULL){
+        Node* next = curr->next;
+        curr->next=prev;
+        prev=curr;
+        curr=next;
+    }
+
+    return prev;
+}
+Node* mergeZZ(Node* left , Node* right){
+    if(left == NULL) return right ;
+    if(right == NULL) return left ;
+
+    Node* head = NULL;
+    Node* tail = NULL;
+    while(left != NULL && right != NULL){
+        Node* nextLeft = left->next;
+        Node* nextRight = right->next;
+        if(head == NULL){
+            head=left;
+        }
+        left->next=right ;
+        right->next=nextLeft;
+
+
+        left=nextLeft;
+        tail=right;
+        right=nextRight;
+    }
+    if(left != NULL){
+        tail->next=left;
+        tail=left;
+    }else if(right != NULL){
+        tail->next=right ;
+        tail=right;
+    }
+    return head ;
+}
+Node* ZigZag(Node* head){
+    if(head == NULL || head-> next == NULL ){
+        return head;
+    }
+    Node* rightHead = splitAtMid(head);
+    Node* rightHeadRev = reverseLinkedlist(rightHead);
+    Node* left = head ;
+    
+    return mergeZZ(left,rightHeadRev);
+}
+
 int main(){
     List ll;
-    ll.push_back(5);
-    ll.push_back(4);
-    ll.push_back(3);
-    ll.push_back(2);
     ll.push_back(1);
+    ll.push_back(2);
+    ll.push_back(3);
+    ll.push_back(4);
+    ll.push_back(5);
     ll.printList();
-    ll.head= mergeSort(ll.head);
+    ll.head =ZigZag(ll.head);
     ll.printList();
     return 0 ;  
 }
