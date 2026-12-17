@@ -202,28 +202,61 @@ void removeCycle(Node* head){
     }
 
 }
-Node* merge(Node* left , Node* right){
-    Node* i =left;
-    Node* j =right;
-    List ans ;
-    while(i != NULL && j != NULL){
-        if(i->data <= j->data){
-            ans.push_back(i->data);
-            i=i->next;
+// Node* merge(Node* left , Node* right){
+//     Node* i =left;
+//     Node* j =right;
+//     List ans ;
+//     while(i != NULL && j != NULL){
+//         if(i->data <= j->data){
+//             ans.push_back(i->data);
+//             i=i->next;
+//         }else{
+//             ans.push_back(j->data);
+//             j=j->next;
+//         }
+//     }
+//     while(i != NULL){
+//         ans.push_back(i->data);
+//         i=i->next;
+//     }
+//     while(j != NULL){
+//         ans.push_back(j->data);
+//         j=j->next;
+//     }
+//     return ans.head;
+// }
+Node* merge(Node* left, Node* right) {
+    if (left == NULL) return right;
+    if (right == NULL) return left;
+
+    Node* head = NULL;
+    Node* tail = NULL;
+
+    while (left != NULL && right != NULL) {
+        Node* pick = NULL;
+        if(left->data <= right->data) {
+            pick = left;
+            left = left->next;
         }else{
-            ans.push_back(j->data);
-            j=j->next;
+            pick = right;
+            right = right->next;
+        }
+
+        if(head == NULL){
+            head = tail = pick;
+        }else{
+            tail->next = pick;
+            tail = pick;
         }
     }
-    while(i != NULL){
-        ans.push_back(i->data);
-        i=i->next;
+
+    if(left != NULL){
+        tail->next = left;
+    }else if(right != NULL){
+        tail->next = right;
     }
-    while(j != NULL){
-        ans.push_back(j->data);
-        j=j->next;
-    }
-    return ans.head;
+
+    return head;
 }
 Node* splitAtMid(Node* head){
     Node* sPtr = head ;
