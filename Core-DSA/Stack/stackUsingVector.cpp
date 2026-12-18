@@ -34,6 +34,12 @@ public :
         */
     }
 
+    void printStack(){
+        for(auto itr = vec.rbegin() ; itr != vec.rend() ; itr ++){
+            cout << *itr << " |_| " ;
+        }
+        cout << endl;
+    }
 };
 
 int main(){
