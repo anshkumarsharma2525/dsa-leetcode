@@ -14,6 +14,14 @@ public :
         vec.push_back(val);
     }
 
+    void pop(){
+        if(isEmpty()) {
+            cout << "<empty>\n" ;
+            return  ;
+        }
+        vec.pop_back();
+    }
+
 };
 
 int main(){
