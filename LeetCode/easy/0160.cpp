@@ -8,7 +8,7 @@ struct ListNode {
 
 class Solution {
 public:
-    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
+    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {//TC :O(n^2)
         ListNode* ptrA = headA ;
         while(ptrA != NULL){
             ListNode* ptrB = headB ;
@@ -21,5 +21,32 @@ public:
             ptrA=ptrA->next;
         }
         return NULL;
+    }
+};
+class Solution2 {
+public:
+    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {//TC :O(n)
+        if(headA == NULL || headB == NULL ){
+            return NULL ;
+        }
+        ListNode* a = headA;
+        ListNode* b = headB;
+
+        while(a != b){
+            if(a == NULL){
+                a = headB;
+            }else {
+                a=a->next;
+            }
+
+            if(b == NULL){
+                b = headA;
+            }else{
+                b = b->next;
+            }
+        }
+
+        return a ;
+
     }
 };
