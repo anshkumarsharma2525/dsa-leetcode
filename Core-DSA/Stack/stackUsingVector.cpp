@@ -21,6 +21,18 @@ public :
         }
         vec.pop_back();
     }
+    
+    int top(){
+        if(vec.empty()){
+            cout << "<empty>\n" ;
+            return -1 ;
+        }
+        return vec.back();
+        /* OR use :
+        int lastIdx = vec.size() -1 ;
+        return vec[lastIdx];
+        */
+    }
 
 };
 
