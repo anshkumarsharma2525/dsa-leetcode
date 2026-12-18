@@ -2,15 +2,15 @@
 #include<vector>
 #include<iterator>
 using namespace std ;
-
+template <class T>
 class Stack{    
-    vector<int> vec ;
+    vector<T> vec ;
 public :
     bool isEmpty(){
-        return (vec.empty()== 0 ? true : false);
+        return vec.empty();
     }
 
-    void push(int val){
+    void push(T val){
         vec.push_back(val);
     }
 
@@ -22,11 +22,11 @@ public :
         vec.pop_back();
     }
     
-    int top(){
-        if(vec.empty()){
-            cout << "<empty>\n" ;
-            return -1 ;
-        }
+    T top(){
+        // if(vec.empty()){
+        //     cout << "<empty>\n" ;
+        //     return -1 ;
+        // }
         return vec.back();
         /* OR use :
         int lastIdx = vec.size() -1 ;
@@ -43,5 +43,6 @@ public :
 };
 
 int main(){
+    Stack<int> s;
     return 0 ;
 }
