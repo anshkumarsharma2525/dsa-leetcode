@@ -27,6 +27,14 @@ public :
         return s.front() ;
     }
 
+    void printStack(){
+        list<T> :: iterator itr ;
+
+        for(itr = s.begin() ; itr != s.end(); itr++){
+            cout << *itr <<" |_| ";
+        }
+        cout << "\n";
+    }
 };
 
 int main(){
