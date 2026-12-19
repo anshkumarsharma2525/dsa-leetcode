@@ -23,6 +23,10 @@ public :
         s.pop_front();
     }
 
+    T top(){
+        return s.front() ;
+    }
+
 };
 
 int main(){
