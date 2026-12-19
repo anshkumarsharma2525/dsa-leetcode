@@ -11,6 +11,11 @@ public :
         return s.empty() ;
     }
 
+    void push(T val){
+        s.push_front(val);
+    }
+
+
 };
 
 int main(){
