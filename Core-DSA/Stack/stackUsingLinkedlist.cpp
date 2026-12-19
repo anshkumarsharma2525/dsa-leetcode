@@ -15,6 +15,13 @@ public :
         s.push_front(val);
     }
 
+    void pop(){
+        if(isEmpty()){
+            cout << "empty\n";
+            return ;
+        }
+        s.pop_front();
+    }
 
 };
 
