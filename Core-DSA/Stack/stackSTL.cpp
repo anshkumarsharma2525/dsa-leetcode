@@ -31,12 +31,40 @@ void revStr(string &str ){//O(n)
 
     return ;
 }
-int main(){
-    string str = "abcd";
+void revStack(stack<int> &s){
+    if(s.empty()){
+        return ;
+    }
 
-    revStr(str);
-    for(int  i =0 ; i < str.size() ; i++){
-        cout << str[i] ;
+    int temp  = s.top();
+    s.pop();
+
+    revStack(s);
+
+    pushAtBottom(s,temp);
+
+    return ;
+}
+int main(){
+    stack<int> s ;
+    s.push(4);
+    s.push(3);
+    s.push(2);
+    s.push(1);
+
+    while(!s.empty()){
+        cout << s.top() << " ";
+        s.pop();
+    }
+    cout << endl;
+    s.push(4);
+    s.push(3);
+    s.push(2);
+    s.push(1);
+    revStack(s);
+    while(!s.empty()){
+        cout << s.top() << " ";
+        s.pop();
     }
     cout << endl;
 }
