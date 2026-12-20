@@ -1,42 +1,71 @@
 #include<iostream>
-#include<list>
-#include<iterator>
 using namespace std ;
-template <class T> 
 
-class Stack{
-    list<T> s ;
+template <class T>
+class Node{
 public :
+    T data ;
+    Node* next ;
+
+    Node(T val){
+        data = val ;
+        next = NULL;
+    }
+}; 
+
+template <class T> 
+class Stack{
+    Node<T>* head ;
+    Node<T>* tail ;
+public :
+    Stack(){
+        head = NULL;
+        tail = NULL;
+    }
+
     bool isEmpty(){
-        return s.empty() ;
+        if(head == NULL) {
+            return true;
+        }else{
+            return false;
+        }
     }
 
     void push(T val){
-        s.push_front(val);
+        Node<T>* newNode = new Node<T>(val) ; 
+
+        if (head == NULL){
+            head = tail = newNode;
+        }else{
+            newNode->next = head ;
+            head  = newNode ;
+        }
     }
 
     void pop(){
-        if(isEmpty()){
-            cout << "empty\n";
+        if(head == NULL){
+            cout <<"empty\n";
             return ;
         }
-        s.pop_front();
+        Node<T>* temp = head ;
+        head = head-> next ;
+        temp -> next = NULL ;
+        delete temp ;
     }
 
     T top(){
-        return s.front() ;
+        return head->data ;
     }
 
-    void printStack(){
-        list<T> :: iterator itr ;
-
-        for(itr = s.begin() ; itr != s.end(); itr++){
-            cout << *itr <<" |_| ";
+    void printStack() {
+        Node<T>* temp = head;
+        while (temp != NULL) {
+            cout << temp->data << " |_| ";
+            temp = temp->next;
         }
         cout << "\n";
     }
 };
 
 int main(){
-    Stack<int> s ;
 }
