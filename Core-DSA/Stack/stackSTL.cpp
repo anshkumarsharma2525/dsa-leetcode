@@ -88,13 +88,39 @@ vector<int> NextGreaterELement(vector<int> vec){
 
     return ans ;
 }
-int main(){
-    vector<int> vec ={6,8,0,1,3};
-    vector<int> solution = NextGreaterELement(vec);
-    for(auto val : solution ){
-        cout << val << " ";
+bool compareParentheses(char ch1 , char ch2){
+    if(ch1 == '(' && ch2 == ')'){
+        return true ;
+    }else if(ch1 =='{' && ch2 == '}'){
+        return true ;
+    }else if(ch1 == '[' && ch2 == ']'){
+        return true ;
     }
-    cout << endl;
 
+    return false ;
+}
+bool validParantheses(string& str){
+    stack<char> s ;
+
+    for(auto c : str ){
+        if(c == '(' ||c == '{' ||c == '[' ){
+            s.push(c);
+        }else{
+            if(s.empty()){
+                return false ;
+            }
+            if(compareParentheses(s.top() , c)){
+                s.pop();
+            }else{
+                return false ;
+            }
+        }
+    }
+
+    return s.empty();
+}
+int main(){
+    string str ="}";
+    validParantheses(str) ? cout << "valid\n" : cout << "not valid\n" ;
     return 0 ;
 }
