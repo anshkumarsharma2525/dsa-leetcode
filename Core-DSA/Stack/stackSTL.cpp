@@ -119,8 +119,46 @@ bool validParantheses(string& str){
 
     return s.empty();
 }
-int main(){
-    string str ="}";
-    validParantheses(str) ? cout << "valid\n" : cout << "not valid\n" ;
+bool duplicateParentheses(string str){
+    stack<char> s ;
+
+    for(int i =0 ; i < str.size() ; i++){
+        if(!(str[i] == ')' ||str[i] == '}' || str[i] == ']')){
+            s.push(str[i]);
+        }else{
+            char temp ='1';
+            if(str[i] == '}'){
+                temp = '{';
+            }else if(str[i] == ']'){
+                temp = '[';
+            }else if(str[i] == ')'){
+                temp = '(';
+            }
+            // s.pop();
+            int check =0 ;
+            while(s.top() != temp ){
+                s.pop();
+                check++;
+            }
+            if(s.top() == temp && check != 0){
+                s.pop();
+            }
+            
+            if(check == 0){
+                return true ;
+            }
+
+        }
+    }   
+
+    return false;
+}
+int main(){ 
+
+    string str = "((a+b)+(c+d))";
+    string str2 = "(())";
+
+    cout << duplicateParentheses(str) << endl;
+    cout << duplicateParentheses(str2) << endl;
     return 0 ;
 }
