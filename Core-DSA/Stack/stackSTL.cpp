@@ -66,13 +66,35 @@ vector<int> StockSpan(vector<int> vec){
     }
     return ans ;
 }
-int main(){
-    vector<int> stock= {100 , 80 , 60 , 70 , 60,85,120};
-    vector<int> span = StockSpan(stock);
+vector<int> NextGreaterELement(vector<int> vec){
+    int n = vec.size();
+    vector<int> ans(n,-1) ;
 
-    for(auto val : span){
-        cout << val << " " ;
+    stack<int> s ;
+    
+    for(int i = n-1 ; i >= 0 ; i--){
+
+        while(!s.empty() && vec[i] > s.top()){
+            s.pop();
+        }
+        int prev = -1 ;
+        if(!s.empty()){ 
+            prev =  s.top();
+        }
+
+       ans[i] = prev ;
+       s.push(vec[i]);
     }
-    cout << "\n";
+
+    return ans ;
+}
+int main(){
+    vector<int> vec ={6,8,0,1,3};
+    vector<int> solution = NextGreaterELement(vec);
+    for(auto val : solution ){
+        cout << val << " ";
+    }
+    cout << endl;
+
     return 0 ;
 }
