@@ -39,7 +39,19 @@ class Queue{
             tail = tail->next ;
         }
     }
-    
+
+    void pop(){
+        if(head == NULL){
+            cout << "queue is empty\n";
+            return ;
+        }
+        Node<T>* temp = head ;
+        head = head ->next ;
+
+        temp->next = NULL ;
+        delete temp ;
+    }
+
 };
 
 int main(){
