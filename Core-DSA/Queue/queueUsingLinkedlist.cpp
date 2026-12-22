@@ -1,36 +1,36 @@
 #include<iostream>
 #include<list>
 using namespace std ;
+template<class T>
+class Node{
+public :
+    T data ;
+    Node<T>* next ;
 
+    Node(T data){
+        this ->data = data ;
+        this ->next = NULL ;
+    }
+};
 template<class T>
 class Queue{
-    list<T> l ;
+    Node<T>* head ;
+    Node<T>* tail ;
     public :
+    Queue(){
+        head = NULL;
+        tail = NULL;
+    }
 
     bool isEmpty(){
-        return l.empty();
-    }
-
-    void push(T val){
-        l.push_back(val);
-    }
-
-    void pop(){
-        l.pop_front();
-    }
-
-    T front(){
-        return l.front();
-    }
-
-    void printQueue(){
-        while(!l.empty()){
-            cout << l.front() << " ";
-            l.pop_front();
+        if(head == NULL){
+            return true ;
+        }else{
+            return false ;
         }
-
-        cout << endl;
     }
+
+    
     
 };
 
