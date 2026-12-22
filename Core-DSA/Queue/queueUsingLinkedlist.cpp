@@ -19,6 +19,10 @@ class Queue{
         l.pop_front();
     }
 
+    T top(){
+        return l.front();
+    }
+
     
 };
 
