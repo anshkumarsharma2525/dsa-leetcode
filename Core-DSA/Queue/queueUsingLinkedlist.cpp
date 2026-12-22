@@ -23,6 +23,14 @@ class Queue{
         return l.front();
     }
 
+    void printQueue(){
+        while(!l.empty()){
+            cout << l.front() << " ";
+            l.pop_front();
+        }
+
+        cout << endl;
+    }
     
 };
 
