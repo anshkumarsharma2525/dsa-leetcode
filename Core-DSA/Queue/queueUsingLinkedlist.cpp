@@ -56,6 +56,14 @@ class Queue{
         return head->data ;
     }
 
+    void printQueue(){
+        Node<T>* temp = head ;
+        while( temp != NULL){
+            cout << temp->data  << " ";
+            temp = temp->next ;
+        }
+        cout << endl;
+    }
     
 };
 
