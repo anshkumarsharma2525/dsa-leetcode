@@ -15,6 +15,11 @@ class Queue{
         l.push_back(val);
     }
 
+    void pop(){
+        l.pop_front();
+    }
+
+    
 };
 
 int main(){
