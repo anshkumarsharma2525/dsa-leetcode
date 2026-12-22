@@ -30,7 +30,15 @@ class Queue{
         }
     }
 
-    
+    void push(T val){
+        Node<T>* newNode = new Node<T>(val);
+        if(head == NULL){
+            head = tail = newNode;
+        }else{
+            tail->next = newNode ;
+            tail = tail->next ;
+        }
+    }
     
 };
 
