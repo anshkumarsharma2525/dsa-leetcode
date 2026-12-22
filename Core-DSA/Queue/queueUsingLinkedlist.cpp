@@ -52,6 +52,11 @@ class Queue{
         delete temp ;
     }
 
+    T front(){
+        return head->data ;
+    }
+
+    
 };
 
 int main(){
