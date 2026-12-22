@@ -11,6 +11,10 @@ class Queue{
         return l.empty();
     }
 
+    void push(T val){
+        l.push_back(val);
+    }
+
 };
 
 int main(){
