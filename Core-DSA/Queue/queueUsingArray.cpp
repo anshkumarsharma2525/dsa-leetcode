@@ -45,6 +45,13 @@ public :
         
         currSize -- ;
     }
+    int front(){
+        if(isEmpty()){
+            cout << "queue is EMPTY\n";
+            return -1 ;
+        }
+        return arr[f];
+    }
 };
 int main(){
     return 0 ;
