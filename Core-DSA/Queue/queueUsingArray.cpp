@@ -36,6 +36,15 @@ public :
         return currSize == 0 ;
     }
 
+    void pop(){
+        if(isEmpty()){
+            cout << "queue is EMPTY\n";
+        }
+
+        f = (f+1)% capacity;
+        
+        currSize -- ;
+    }
 };
 int main(){
     return 0 ;
