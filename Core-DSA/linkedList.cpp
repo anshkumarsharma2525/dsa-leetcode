@@ -64,12 +64,13 @@ public :
         Node* newNode = new Node(val); // dynamic 
 
         Node* temp = head ;
-        for(int i =0 ; i < position-1 ; i ++){
-            if(temp == NULL){
-                cout << "INVALID position\n";
-                return ;
-            }
+        for(int i =1 ; i < position-1 && temp != NULL ; i ++){
+            
             temp = temp -> next ;
+        }
+        if(temp == NULL){
+            cout << "INVALID position\n";
+            return ;
         }
         newNode->next = temp->next ;
         temp-> next = newNode ;
@@ -339,13 +340,5 @@ Node* ZigZag(Node* head){
 
 int main(){
     List ll;
-    ll.push_back(1);
-    ll.push_back(2);
-    ll.push_back(3);
-    ll.push_back(4);
-    ll.push_back(5);
-    ll.printList();
-    ll.head =ZigZag(ll.head);
-    ll.printList();
     return 0 ;  
 }
