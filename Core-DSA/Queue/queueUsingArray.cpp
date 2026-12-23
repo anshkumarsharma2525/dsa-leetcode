@@ -32,6 +32,10 @@ public :
         currSize ++ ;
     }
 
+    bool isEmpty(){
+        return currSize == 0 ;
+    }
+
 };
 int main(){
     return 0 ;
