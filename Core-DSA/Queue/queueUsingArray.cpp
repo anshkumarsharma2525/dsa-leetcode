@@ -19,6 +19,18 @@ public :
         f = 0;
         r = -1 ;
     }
+    void push(int data ){
+
+        if(capacity == currSize){
+            cout << "queue is FULL\n";
+            return;
+        }
+
+        r= (r+1)% capacity;
+        arr[r] = data ;
+
+        currSize ++ ;
+    }
 
 };
 int main(){
