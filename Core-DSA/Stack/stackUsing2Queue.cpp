@@ -19,4 +19,9 @@ public :
             q2.pop();
         }
     }
+
+    void pop(){
+        q1.pop();
+    }
+
 };
