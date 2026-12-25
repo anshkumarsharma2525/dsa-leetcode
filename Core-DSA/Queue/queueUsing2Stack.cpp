@@ -17,7 +17,14 @@ public :
             s2.pop();
         }
     }
-    
+    void pop(){//O(1)
+        if(s1.empty()){
+            cout << "queue is empty\n";
+            return ;
+        }
+        s1.pop();
+    }
+
 };
 
 
