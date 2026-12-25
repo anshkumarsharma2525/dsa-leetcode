@@ -27,6 +27,10 @@ public :
     T front(){//O(1)
         return s1.top();
     }
+
+    bool isEmpty(){
+        return s1.empty();
+    }
 };
 
 
