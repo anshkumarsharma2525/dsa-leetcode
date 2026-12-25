@@ -24,7 +24,9 @@ public :
         }
         s1.pop();
     }
-
+    T top(){//O(1)
+        return s1.top();
+    }
 };
 
 
