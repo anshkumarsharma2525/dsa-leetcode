@@ -28,4 +28,7 @@ public :
         return q1.front();
     }
 
+    bool isEmpty(){
+        return q1.empty();
+    }
 };
