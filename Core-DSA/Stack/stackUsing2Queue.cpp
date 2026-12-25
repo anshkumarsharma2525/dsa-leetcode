@@ -24,4 +24,8 @@ public :
         q1.pop();
     }
 
+    int top(){
+        return q1.front();
+    }
+
 };
