@@ -23,4 +23,7 @@ public :
         return d.front();
     }
 
+    bool isEmpty(){
+        return d.empty();
+    }
 };
