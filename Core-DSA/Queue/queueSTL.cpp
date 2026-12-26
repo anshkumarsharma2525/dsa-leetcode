@@ -25,6 +25,26 @@ void firstNonRepeat(string str){// TC : O(n) , SC : O(n)
 
 }
 
+void interleaveQueue(queue<int>& Q){// TC : O(n)  , SC  : O(n)
+    queue<int> q1 ;
+    int size = Q.size();
+
+    for(int i =0 ; i < size/2 ; i++){
+        q1.push(Q.front());
+        Q.pop();
+    }
+
+    while(!q1.empty()){
+        Q.push(q1.front());
+        q1.pop();
+        int temp = Q.front();
+        Q.pop();
+        Q.push(temp);
+    }
+
+    return ;
+}
+
 int main(){
     return 0 ;
 }
