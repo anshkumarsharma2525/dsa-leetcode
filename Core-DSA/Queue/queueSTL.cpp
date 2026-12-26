@@ -45,6 +45,20 @@ void interleaveQueue(queue<int>& Q){// TC : O(n)  , SC  : O(n)
     return ;
 }
 
+void revQueue(queue<int>& q){
+    stack<int> s ;
+
+    while(!q.empty()){
+        s.push(q.front());
+        q.pop();
+    }
+
+    while(!s.empty()){
+        q.push(s.top());
+        s.pop();
+    }
+}
+
 int main(){
     return 0 ;
 }
