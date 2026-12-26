@@ -19,4 +19,8 @@ public :
         return ;
     }
 
+    int front(){
+        return d.front();
+    }
+
 };
