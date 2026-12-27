@@ -8,4 +8,11 @@ public :
         d.push_front(val);
     }
 
+    void pop(){
+        if(d.empty()){
+            cout << "queue is empty\n";
+            return ;
+        }
+        d.pop_front();
+    }
 };
