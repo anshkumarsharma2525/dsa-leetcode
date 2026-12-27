@@ -15,3 +15,18 @@ public:
         left = NULL ;
     }
 };
+Node* buildTree(vector<int> nodes){
+    static int i = -1 ;
+    i ++ ;
+
+    if(nodes[i] == -1 ){
+        return NULL ;
+    }
+
+    Node* currNode = new Node(nodes[i]);
+    
+    currNode->left = buildTree(nodes);
+    currNode->right = buildTree(nodes);
+
+    return currNode ;
+}
