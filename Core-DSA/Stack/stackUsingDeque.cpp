@@ -19,4 +19,8 @@ public :
     int top(){
         return d.front();
     }
+
+    bool isEmpty(){
+        return d.empty();
+    }
 };
