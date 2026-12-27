@@ -15,4 +15,8 @@ public :
         }
         d.pop_front();
     }
+
+    int top(){
+        return d.front();
+    }
 };
