@@ -1,5 +1,6 @@
 #include<iostream>
 #include<vector>
+#include<queue>
 using namespace std ;
 
 class Node{
@@ -29,4 +30,20 @@ Node* buildTree(vector<int> nodes){
     currNode->right = buildTree(nodes);
 
     return currNode ;
+}
+void preorder(Node* root){//O(n)
+
+    if(root == NULL ){
+        return ;
+    }
+
+    cout << root->data << endl;
+    preorder(root->left);
+    preorder(root->right);
+
+    return ;
+}
+
+int main(){
+    return 0 ;
 }
