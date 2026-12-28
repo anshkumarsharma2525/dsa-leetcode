@@ -69,7 +69,41 @@ void postorder(Node* root){//O(n)
 
     return ;
 }
+void levelorder(Node* root){//O(n)
+    if(root == NULL ){
+        return ;
+    }
 
+    queue<Node*>q ;
+    q.push(root);
+    q.push(NULL);
+
+    while(!q.empty()){
+        Node* curr = q.front();
+        q.pop();
+
+        if(curr== NULL){
+            cout << endl;
+            if(q.empty()){
+                break ;
+            }
+
+            q.push(NULL);
+        }else{
+            cout << curr->data << " ";
+
+            if(curr->left != NULL){
+                q.push(curr->left);
+            }
+
+            if(curr->right != NULL){
+                q.push(curr->right);
+            }
+        }
+    }
+
+    cout << endl;
+}
 int main(){
     return 0 ;
 }
