@@ -58,6 +58,17 @@ void inorder(Node* root){//O(n)
     return ;
 }
 
+void postorder(Node* root){//O(n)
+    if(root == NULL){
+        return ;
+    }
+
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << endl;
+
+    return ;
+}
 
 int main(){
     return 0 ;
