@@ -44,6 +44,21 @@ void preorder(Node* root){//O(n)
     return ;
 }
 
+
+void inorder(Node* root){//O(n)
+
+    if(root == NULL){
+        return ;
+    }
+
+    inorder(root->left);
+    cout << root->data << endl;
+    inorder(root->right);
+
+    return ;
+}
+
+
 int main(){
     return 0 ;
 }
