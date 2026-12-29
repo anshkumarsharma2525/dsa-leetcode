@@ -177,7 +177,16 @@ int sumOfNodes1(Node* root){
 
     return sum ;
 }
+int sumOfNodes2(Node* root){//recursive
+    if(root == NULL){
+        return 0 ;
+    }
 
+    int lsum = sumOfNodes2(root->left);
+    int rsum = sumOfNodes2(root->right);
+
+    return root->data + lsum + rsum ;
+}
 int main(){
     vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
 
