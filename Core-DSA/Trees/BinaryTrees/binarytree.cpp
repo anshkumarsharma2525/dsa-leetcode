@@ -152,6 +152,31 @@ int countNodes2(Node* root){//recursive
 
     return currCount;
 }
+int sumOfNodes1(Node* root){
+    if(root == NULL){
+        return 0 ;
+    }
+
+    int sum = 0 ;
+
+    queue<Node*> q ;
+    q.push(root);
+
+    while(!q.empty()){
+        Node* currSum = q.front();
+        q.pop();
+        sum += currSum->data ;
+
+        if(currSum ->left != NULL){
+            q.push(currSum ->left);
+        }
+        if(currSum ->right != NULL){
+            q.push(currSum ->right);
+        }
+    }
+
+    return sum ;
+}
 
 int main(){
     vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
