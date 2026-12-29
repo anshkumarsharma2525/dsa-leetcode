@@ -104,6 +104,22 @@ void levelorder(Node* root){//O(n)
 
     cout << endl;
 }
+int height(Node* root){//recursive
+    if(root == NULL){
+        return 0 ;
+    }
+
+    int lHeight= height(root->left);
+    int rHeight= height(root->right);
+
+    int currHeight = max(lHeight,rHeight)+1 ;
+
+    return currHeight  ;
+}
+
 int main(){
+    vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
+
+    Node* root = buildTree(nodes);
     return 0 ;
 }
