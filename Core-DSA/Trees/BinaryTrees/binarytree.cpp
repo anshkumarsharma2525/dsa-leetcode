@@ -140,6 +140,18 @@ int countNodes1(Node* root){
 
     return count ;
 }
+int countNodes2(Node* root){//recursive
+    if(root == NULL){
+        return  0 ;
+    }
+
+    int lcount = countNodes2(root->left);
+    int rcount = countNodes2(root->right);
+
+    int currCount = lcount + rcount + 1;
+
+    return currCount;
+}
 
 int main(){
     vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
