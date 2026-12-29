@@ -116,6 +116,30 @@ int height(Node* root){//recursive
 
     return currHeight  ;
 }
+int countNodes1(Node* root){
+    int count = 0 ;
+
+    if(root == NULL){
+        return count ;
+    }
+    queue<Node*> q ;
+
+    q.push(root);
+    while(!q.empty()){
+        Node* curr = q.front();
+        q.pop();
+        count++;
+
+        if(curr->left != NULL){
+            q.push(curr->left);
+        }
+        if(curr->right != NULL){
+            q.push(curr->right);
+        }
+    }
+
+    return count ;
+}
 
 int main(){
     vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
