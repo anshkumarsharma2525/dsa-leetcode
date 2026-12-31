@@ -198,6 +198,21 @@ int diameter1(Node* root){//O(n^2)
 
     return max(currDiam,max(leftDiam,rightDiam));
 }
+
+pair<int,int> diameter2(Node* root){//O(n)
+    //diameter , height
+    if(root == NULL){
+        return make_pair(0,0);
+    }
+    pair<int,int> leftInfo = diameter2(root->left);//LD , LH
+    pair<int,int> rightInfo = diameter2(root->right); // RD , RH
+
+    int currHeight = leftInfo.second + rightInfo.second +1 ;
+    int finalDiameter = max(currHeight,max(leftInfo.first ,rightInfo.first));
+    int finalHeight = max(leftInfo.second , rightInfo.first) + 1 ;
+
+    return make_pair(finalDiameter , finalHeight);
+}
 int main(){
     return 0 ;
 }
