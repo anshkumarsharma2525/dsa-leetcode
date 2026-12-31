@@ -187,9 +187,17 @@ int sumOfNodes2(Node* root){//recursive
 
     return root->data + lsum + rsum ;
 }
-int main(){
-    vector<int> nodes = {1,2,4,-1,-1,5,-1,-1,3,-1,6,-1,-1};
+int diameter1(Node* root){//O(n^2)
+    if(root == NULL){
+        return 0 ;
+    }
 
-    Node* root = buildTree(nodes);
+    int currDiam = height(root->left) + height(root->right) +1 ;
+    int leftDiam = diameter1(root->left);
+    int rightDiam = diameter1(root->right);
+
+    return max(currDiam,max(leftDiam,rightDiam));
+}
+int main(){
     return 0 ;
 }
